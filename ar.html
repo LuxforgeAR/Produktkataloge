@@ -30,7 +30,6 @@
     const isiOS = /iPad|iPhone|iPod/.test(ua);
     const isAndroid = /Android/.test(ua);
 
-    // iOS mit USDZ → Quick Look via <a rel="ar">; ansonsten Fallback
     if (isiOS && usdz) {
       const a = document.createElement('a');
       a.setAttribute('rel', 'ar');
@@ -41,19 +40,16 @@
       return;
     }
 
-    // Android → Scene Viewer mit GLB
     if (isAndroid) {
       const scene = 'https://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(glb) + '&mode=ar_preferred';
       window.location.replace(scene);
       return;
     }
 
-    // Desktop / sonst: bevorzugt USDZ, sonst GLB
     if (usdz) { window.location.replace(usdz); return; }
     window.location.replace(glb);
   } catch (e) {
-    document.body.innerHTML = '<pre style="color:#b91c1c">Fehler: ' + e.message + '\n' +
-      'URL-Parameter m, models.json und Pfade prüfen.</pre>';
+    document.body.innerHTML = '<pre style="padding:16px;color:#b91c1c">Fehler: ' + e.message + '\nURL-Parameter m, models.json und Pfade prüfen.</pre>';
   }
 })();
 </script>
