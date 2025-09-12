@@ -4,5 +4,11 @@
     "name": "Briefkasten_Torkatalog",
     "glb": "models/Briefkasten_Torkatalog.glb",
     "usdz": "models/Briefkasten_Torkatalog.usdz"
-  }
+  },
+  {
+    "id": "Bocca_Grill__800_LF",
+    "name": "Bocca_Grill__800_LF",
+    "glb": "models/Bocca_Grill__800_LF.glb",
+    "usdz": "models/Bocca_Grill__800_LF.usdz"
+  }  
 ]
